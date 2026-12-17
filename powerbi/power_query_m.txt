@@ -1,0 +1,16 @@
+// POWER QUERY (M) — importação e padronização (dados sintéticos)
+// Como usar: Página Inicial > Transformar dados > Nova fonte > Arquivo CSV,
+// selecione dados/documentos_processos.csv e confira os tipos abaixo no Editor Avançado.
+let
+    Fonte = Csv.Document(File.Contents("documentos_processos.csv"),
+        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+    Tipos = Table.TransformColumnTypes(Cabecalhos, {
+        {"data_entrada", type date}, {"prazo_sla", type date},
+        {"data_conclusao", type date}, {"tempo_atendimento_dias", Int64.Type},
+        {"dias_para_vencer", Int64.Type}}),
+    TextoLimpo = Table.TransformColumns(Tipos, {
+        {"status", Text.Trim, type text}, {"prioridade", Text.Trim, type text}}),
+    SemDuplicados = Table.Distinct(TextoLimpo, {"id_documento"})
+in
+    SemDuplicados

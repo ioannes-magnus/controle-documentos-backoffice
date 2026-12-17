@@ -1,0 +1,14 @@
+{
+  "total_documentos": 2400,
+  "concluidos": 2262,
+  "pct_concluidos": 94.2,
+  "sla_no_prazo_pct": 74.2,
+  "tempo_medio_dias": 6.4,
+  "tempo_mediano_dias": 5.0,
+  "backlog_abertos": 76,
+  "vencidos": 29,
+  "vencem_3_dias": 17,
+  "taxa_retrabalho_pct": 8.9,
+  "cancelados": 62,
+  "nao_atribuidos": 28
+}

@@ -1,0 +1,16 @@
+MEDIDAS DAX — Controle de Documentos e Backoffice (dados sintéticos)
+Como usar: importe dados/documentos_processos.csv no Power BI Desktop como tabela "documentos",
+crie as medidas abaixo em Modelagem > Nova medida e monte os visuais.
+Valores de conferência esperados: total 2400, SLA 74.2%, backlog 76, vencidos 29.
+
+Total de Documentos = COUNTROWS(documentos)
+Concluídos = CALCULATE([Total de Documentos], documentos[status] = "Concluído")
+% Concluídos = DIVIDE([Concluídos], [Total de Documentos])
+Concluídos no Prazo = CALCULATE([Concluídos], documentos[no_prazo] = TRUE())
+SLA no Prazo % = DIVIDE([Concluídos no Prazo], [Concluídos])
+Tempo Médio de Atendimento = AVERAGE(documentos[tempo_atendimento_dias])
+Backlog = CALCULATE([Total de Documentos], documentos[status] IN {"Em andamento", "Pendente"})
+Vencidos = CALCULATE([Total de Documentos], documentos[situacao_prazo] = "Vencido")
+Vencem em 3 Dias = CALCULATE([Total de Documentos], documentos[situacao_prazo] = "Vence em até 3 dias")
+Taxa de Retrabalho % = DIVIDE(CALCULATE([Total de Documentos], documentos[retrabalho] = "Sim"), [Total de Documentos])
+Não Atribuídos = CALCULATE([Total de Documentos], documentos[responsavel] = "Não atribuído")
